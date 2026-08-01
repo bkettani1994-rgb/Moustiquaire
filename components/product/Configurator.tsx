@@ -2,14 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Info, Lock, Minus, Plus, ShieldCheck, Truck, Zap } from "lucide-react";
+import { Check, Info, Lock, Magnet, ShieldCheck, Truck, Minus, Plus, Zap } from "lucide-react";
 import {
   CONFIG_LIMITS,
   COLOR_OPTIONS,
-  MESH_OPTIONS,
-  SYSTEM_OPTIONS,
   OPENING_OPTIONS,
   DEFAULT_CONFIG,
+  PRICE_PER_M2,
   NetConfig,
   calculatePrice,
 } from "@/lib/pricing";
@@ -43,10 +42,19 @@ export function Configurator() {
   return (
     <div id="configurateur" className="rounded-3xl border border-ink-100 bg-white p-6 shadow-soft sm:p-8">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-ink-900">Configurez votre moustiquaire</h2>
+        <h2 className="text-lg font-bold text-ink-900">Configurez votre moustiquaire magnétique</h2>
         <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
           Prix en direct
         </span>
+      </div>
+
+      <div className="mb-6 flex items-center gap-2.5 rounded-2xl bg-brand-50 px-4 py-3">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-white text-brand-600">
+          <Magnet className="h-4 w-4" />
+        </span>
+        <p className="text-xs font-medium text-brand-800">
+          Pose adhésive (bandes auto-agrippantes) incluse — aucun perçage nécessaire.
+        </p>
       </div>
 
       {/* Dimensions */}
@@ -68,7 +76,7 @@ export function Configurator() {
       </p>
 
       {/* Color */}
-      <FieldGroup label="Couleur du cadre">
+      <FieldGroup label="Couleur de la bordure">
         <div className="flex flex-wrap gap-3">
           {COLOR_OPTIONS.map((opt) => (
             <button
@@ -92,38 +100,6 @@ export function Configurator() {
               </span>
               <span className="text-[11px] font-medium text-ink-600">{opt.label}</span>
             </button>
-          ))}
-        </div>
-      </FieldGroup>
-
-      {/* Mesh */}
-      <FieldGroup label="Type de toile">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {MESH_OPTIONS.map((opt) => (
-            <OptionCard
-              key={opt.value}
-              selected={config.mesh === opt.value}
-              title={opt.label}
-              description={opt.description}
-              badge={opt.pricePerM2 > 0 ? `+${opt.pricePerM2} DH/m²` : "Inclus"}
-              onClick={() => update("mesh", opt.value)}
-            />
-          ))}
-        </div>
-      </FieldGroup>
-
-      {/* System */}
-      <FieldGroup label="Système">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {SYSTEM_OPTIONS.map((opt) => (
-            <OptionCard
-              key={opt.value}
-              selected={config.system === opt.value}
-              title={opt.label}
-              description={opt.description}
-              badge={opt.flatFee > 0 ? `+${opt.flatFee} DH` : "Inclus"}
-              onClick={() => update("system", opt.value)}
-            />
           ))}
         </div>
       </FieldGroup>
@@ -183,11 +159,12 @@ export function Configurator() {
           Détail du calcul
         </p>
         <div className="flex flex-col gap-1.5 text-sm text-ink-600">
-          <Row label={`Surface (${breakdown.billableM2.toFixed(2)} m² × 420 DH)`} value={breakdown.basePrice} />
-          {breakdown.meshFee > 0 && <Row label="Option toile" value={breakdown.meshFee} />}
+          <Row
+            label={`Surface (${breakdown.billableM2.toFixed(2)} m² × ${PRICE_PER_M2} DH)`}
+            value={breakdown.basePrice}
+          />
           {breakdown.colorFee > 0 && <Row label="Option couleur" value={breakdown.colorFee} />}
-          {breakdown.systemFee > 0 && <Row label="Option système" value={breakdown.systemFee} />}
-          {breakdown.openingFee > 0 && <Row label="Option ouverture" value={breakdown.openingFee} />}
+          {breakdown.openingFee > 0 && <Row label="Renfort porte" value={breakdown.openingFee} />}
           <div className="my-2 border-t border-ink-200" />
           <Row label={`Prix unitaire`} value={breakdown.unitPrice} bold />
           {config.quantity > 1 && (
@@ -318,45 +295,6 @@ function FieldGroup({
       <label className="mb-2.5 block text-sm font-semibold text-ink-800">{label}</label>
       {children}
     </div>
-  );
-}
-
-function OptionCard({
-  selected,
-  title,
-  description,
-  badge,
-  onClick,
-}: {
-  selected: boolean;
-  title: string;
-  description: string;
-  badge: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "flex flex-col items-start gap-1 rounded-2xl border-2 px-4 py-3 text-left transition-all",
-        selected ? "border-brand-500 bg-brand-50" : "border-ink-100 hover:border-ink-300"
-      )}
-      aria-pressed={selected}
-    >
-      <div className="flex w-full items-center justify-between">
-        <span className="text-sm font-semibold text-ink-900">{title}</span>
-        {selected && <Check className="h-4 w-4 text-brand-600" strokeWidth={3} />}
-      </div>
-      <span className="text-xs text-ink-500">{description}</span>
-      <span
-        className={cn(
-          "mt-1 rounded-full px-2 py-0.5 text-[10px] font-bold",
-          badge === "Inclus" ? "bg-ink-100 text-ink-500" : "bg-brand-100 text-brand-700"
-        )}
-      >
-        {badge}
-      </span>
-    </button>
   );
 }
 

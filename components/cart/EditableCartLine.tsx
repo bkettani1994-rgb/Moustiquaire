@@ -22,13 +22,11 @@ export function EditableCartLine({ line }: { line: CartLine }) {
         <div className="flex flex-1 flex-col">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[15px] font-semibold text-ink-900">Moustiquaire sur mesure</p>
+              <p className="text-[15px] font-semibold text-ink-900">Moustiquaire magnétique sur mesure</p>
               <p className="mt-0.5 text-sm text-ink-500">
-                {desc.dimensions} · {desc.color} · {desc.mesh}
+                {desc.dimensions} · {desc.color}
               </p>
-              <p className="text-sm text-ink-500">
-                {desc.system} · {desc.opening}
-              </p>
+              <p className="text-sm text-ink-500">{desc.opening}</p>
             </div>
             <button
               onClick={() => removeLine(line.id)}

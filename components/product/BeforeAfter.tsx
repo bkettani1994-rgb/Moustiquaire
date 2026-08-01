@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
-import { GitCompareArrows } from "lucide-react";
+import { Bug, GitCompareArrows, ShieldCheck } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { IMAGES } from "@/lib/images";
+import { MeshArt } from "@/components/ui/MeshArt";
 
 export function BeforeAfter() {
   const [position, setPosition] = useState(50);
@@ -33,24 +32,9 @@ export function BeforeAfter() {
         onMouseLeave={() => (dragging.current = false)}
         onTouchMove={(e) => updateFromClientX(e.touches[0].clientX)}
       >
-        <Image
-          src={IMAGES.afterClean}
-          alt="Fenêtre avec moustiquaire installée"
-          fill
-          sizes="(max-width: 1024px) 100vw, 900px"
-          className="object-cover"
-        />
-        <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ width: `${position}%` }}
-        >
-          <Image
-            src={IMAGES.beforeMessy}
-            alt="Fenêtre sans moustiquaire"
-            fill
-            sizes="(max-width: 1024px) 100vw, 900px"
-            className="object-cover"
-          />
+        <MeshArt icon={ShieldCheck} label="Après : protégé et aéré" variant="brand" />
+        <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
+          <MeshArt icon={Bug} label="Avant : sans protection" variant="ink" />
         </div>
 
         <span

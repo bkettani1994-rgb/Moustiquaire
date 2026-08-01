@@ -1,14 +1,14 @@
-import Image from "next/image";
+import { Home, Sofa, AppWindow, ZoomIn, UtensilsCrossed } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { IMAGES } from "@/lib/images";
+import { MeshArt } from "@/components/ui/MeshArt";
 
 const PHOTOS = [
-  { src: IMAGES.galleryHouse, label: "Maison", span: "sm:row-span-2" },
-  { src: IMAGES.productZoom, label: "Zoom produit", span: "" },
-  { src: IMAGES.heroWindow, label: "Fenêtre", span: "" },
-  { src: IMAGES.galleryLiving, label: "Lifestyle", span: "sm:col-span-2" },
-  { src: IMAGES.galleryKitchen, label: "Cuisine", span: "" },
+  { icon: Home, label: "Maison", variant: "sand" as const, span: "sm:row-span-2" },
+  { icon: ZoomIn, label: "Zoom produit", variant: "ink" as const, span: "" },
+  { icon: AppWindow, label: "Fenêtre", variant: "brand" as const, span: "" },
+  { icon: Sofa, label: "Lifestyle", variant: "sage" as const, span: "sm:col-span-2" },
+  { icon: UtensilsCrossed, label: "Cuisine", variant: "dusk" as const, span: "" },
 ];
 
 export function Gallery() {
@@ -23,17 +23,12 @@ export function Gallery() {
         {PHOTOS.map((photo, i) => (
           <Reveal key={photo.label + i} delay={i * 0.06} className={photo.span}>
             <div className="group relative h-full min-h-[160px] w-full overflow-hidden rounded-3xl">
-              <Image
-                src={photo.src}
-                alt={photo.label}
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
+              <MeshArt
+                icon={photo.icon}
+                label={photo.label}
+                variant={photo.variant}
+                className="transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-900 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
-                {photo.label}
-              </span>
             </div>
           </Reveal>
         ))}

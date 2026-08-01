@@ -13,9 +13,9 @@ import { FaqPreview } from "@/components/home/FaqPreview";
 import { FinalCta } from "@/components/home/FinalCta";
 
 export const metadata: Metadata = {
-  title: "Moustiquaire sur mesure pour fenêtres et portes",
+  title: "Moustiquaire magnétique sur mesure pour portes et fenêtres",
   description:
-    "Configurez votre moustiquaire sur mesure : dimensions, couleur, toile et système. Prix calculé en direct, fabrication au Maroc, livraison rapide.",
+    "Configurez votre moustiquaire magnétique sur mesure : dimensions et couleur. Prix calculé en direct, pose adhésive sans perçage, fabrication au Maroc.",
   alternates: { canonical: "/" },
 };
 

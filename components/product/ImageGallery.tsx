@@ -1,15 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MeshArt } from "@/components/ui/MeshArt";
+import { ICON_MAP } from "@/lib/icon-map";
+import type { ProductVisual } from "@/lib/products";
 
-export function ImageGallery({ images, productName }: { images: string[]; productName: string }) {
+export function ImageGallery({ visuals, productName }: { visuals: ProductVisual[]; productName: string }) {
   const [active, setActive] = useState(0);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [zooming, setZooming] = useState(false);
+  const current = visuals[active];
 
   return (
     <div>
@@ -31,19 +34,17 @@ export function ImageGallery({ images, productName }: { images: string[]; produc
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
           className="absolute inset-0"
+          style={
+            zooming
+              ? { transform: "scale(1.5)", transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` }
+              : undefined
+          }
         >
-          <Image
-            src={images[active]}
-            alt={`${productName} - vue ${active + 1}`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-200"
-            style={
-              zooming
-                ? { transform: "scale(1.8)", transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` }
-                : undefined
-            }
+          <MeshArt
+            icon={ICON_MAP[current.iconKey]}
+            label={`${productName} — ${current.label}`}
+            variant={current.variant}
+            className="transition-transform duration-200"
           />
         </motion.div>
         <span className="pointer-events-none absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink-600 backdrop-blur">
@@ -52,7 +53,7 @@ export function ImageGallery({ images, productName }: { images: string[]; produc
       </div>
 
       <div className="mt-4 grid grid-cols-5 gap-3">
-        {images.map((src, i) => (
+        {visuals.map((visual, i) => (
           <button
             key={i}
             onClick={() => setActive(i)}
@@ -60,10 +61,10 @@ export function ImageGallery({ images, productName }: { images: string[]; produc
               "relative aspect-square overflow-hidden rounded-xl border-2 transition-all",
               active === i ? "border-brand-500" : "border-transparent hover:border-ink-200"
             )}
-            aria-label={`Voir l'image ${i + 1}`}
+            aria-label={`Voir : ${visual.label}`}
             aria-current={active === i}
           >
-            <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+            <MeshArt icon={ICON_MAP[visual.iconKey]} variant={visual.variant} />
           </button>
         ))}
       </div>

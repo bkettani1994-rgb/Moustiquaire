@@ -70,14 +70,12 @@ export function CartDrawer() {
                           </div>
                           <div className="flex flex-1 flex-col gap-1">
                             <p className="text-sm font-semibold text-ink-900">
-                              Moustiquaire sur mesure
+                              Moustiquaire magnétique sur mesure
                             </p>
                             <p className="text-xs text-ink-500">
-                              {desc.dimensions} · {desc.color} · {desc.mesh}
+                              {desc.dimensions} · {desc.color}
                             </p>
-                            <p className="text-xs text-ink-500">
-                              {desc.system} · {desc.opening}
-                            </p>
+                            <p className="text-xs text-ink-500">{desc.opening}</p>
                             <div className="mt-1 flex items-center justify-between">
                               <div className="flex items-center gap-2 rounded-full border border-ink-200 px-1.5 py-1">
                                 <button

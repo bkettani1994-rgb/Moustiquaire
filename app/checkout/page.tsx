@@ -126,7 +126,7 @@ export default function CheckoutPage() {
                   <div>
                     <p className="font-medium text-ink-800">Moustiquaire {desc.dimensions}</p>
                     <p className="text-xs text-ink-400">
-                      {desc.color} · {desc.mesh} · qté {line.config.quantity}
+                      {desc.color} · {desc.opening} · qté {line.config.quantity}
                     </p>
                   </div>
                   <span className="flex-shrink-0 font-semibold text-ink-900">

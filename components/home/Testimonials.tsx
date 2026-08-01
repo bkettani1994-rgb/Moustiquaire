@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, BadgeCheck } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Stars } from "@/components/ui/Stars";
+import { Avatar } from "@/components/ui/Avatar";
 import { TESTIMONIALS } from "@/lib/testimonials";
 
 export function Testimonials() {
@@ -63,13 +63,7 @@ export function Testimonials() {
                 &ldquo;{t.comment}&rdquo;
               </p>
               <div className="mt-6 flex items-center gap-3">
-                <Image
-                  src={t.avatar}
-                  alt={t.name}
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-full object-cover"
-                />
+                <Avatar name={t.name} size={40} />
                 <div>
                   <p className="flex items-center gap-1 text-sm font-semibold text-ink-900">
                     {t.name}

@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
-  { href: "/produit", label: "Nos moustiquaires" },
+  { href: "/produit", label: "Moustiquaire magnétique" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];

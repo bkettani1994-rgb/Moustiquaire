@@ -1,15 +1,14 @@
-import Image from "next/image";
-import { Instagram } from "lucide-react";
+import { Instagram, Home, Sofa, AppWindow, BedDouble, UtensilsCrossed, DoorOpen } from "lucide-react";
 import { Section } from "@/components/ui/Section";
-import { IMAGES } from "@/lib/images";
+import { MeshArt } from "@/components/ui/MeshArt";
 
 const POSTS = [
-  IMAGES.galleryHouse,
-  IMAGES.galleryKitchen,
-  IMAGES.galleryLiving,
-  IMAGES.galleryBedroom,
-  IMAGES.heroWindow,
-  IMAGES.productInstalled,
+  { icon: Home, variant: "brand" as const },
+  { icon: UtensilsCrossed, variant: "sage" as const },
+  { icon: Sofa, variant: "sand" as const },
+  { icon: BedDouble, variant: "dusk" as const },
+  { icon: AppWindow, variant: "ink" as const },
+  { icon: DoorOpen, variant: "brand" as const },
 ];
 
 export function InstagramSection() {
@@ -23,20 +22,14 @@ export function InstagramSection() {
         <p className="mt-2 text-sm text-ink-500">Suivez-nous pour de l&apos;inspiration déco et nos coulisses d&apos;atelier.</p>
       </div>
       <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6">
-        {POSTS.map((src, i) => (
+        {POSTS.map((post, i) => (
           <a
             key={i}
             href="#"
             className="group relative aspect-square overflow-hidden rounded-2xl"
             aria-label="Voir la publication Instagram"
           >
-            <Image
-              src={src}
-              alt="Publication Instagram Airnet"
-              fill
-              sizes="(max-width: 768px) 33vw, 16vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
-            />
+            <MeshArt icon={post.icon} variant={post.variant} className="transition-transform duration-500 group-hover:scale-110" />
             <div className="absolute inset-0 flex items-center justify-center bg-ink-900/0 transition-colors group-hover:bg-ink-900/30">
               <Instagram className="h-5 w-5 text-white opacity-0 transition-opacity group-hover:opacity-100" />
             </div>

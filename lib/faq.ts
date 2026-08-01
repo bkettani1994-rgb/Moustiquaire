@@ -5,7 +5,12 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Comment prendre les mesures de ma fenêtre ou porte ?",
+    question: "Comment fonctionne la fermeture aimantée ?",
+    answer:
+      "Une bande d'aimants est cousue sur toute la hauteur du rideau, au centre. Lorsque vous passez la porte, la toile s'écarte puis se referme automatiquement grâce aux aimants qui s'attirent, sans que vous ayez besoin de la toucher.",
+  },
+  {
+    question: "Comment prendre les mesures de ma porte ou fenêtre ?",
     answer:
       "Mesurez la largeur et la hauteur de l'ouverture au millimètre près, à trois endroits différents (haut, milieu, bas pour la hauteur ; gauche, centre, droite pour la largeur) et retenez la mesure la plus petite. Notre guide illustré, téléchargeable en PDF sur la page produit, détaille chaque étape.",
   },
@@ -15,19 +20,19 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Chaque moustiquaire est découpée sur mesure après validation de la commande. Comptez 3 à 5 jours ouvrés de fabrication, puis 2 à 4 jours de livraison selon votre ville. La livraison est offerte dès 800 DH d'achat.",
   },
   {
-    question: "Puis-je installer la moustiquaire moi-même ?",
+    question: "Comment se pose la moustiquaire magnétique ?",
     answer:
-      "Oui, nos systèmes sont conçus pour une installation sans perçage complexe. Chaque commande inclut une notice illustrée et le kit de fixation. L'installation prend en moyenne 10 à 15 minutes par ouverture.",
+      "La pose est entièrement adhésive : des bandes auto-agrippantes fournies dans le colis se collent sur le contour de votre porte ou fenêtre, sans perçage ni outillage. Comptez environ 10 minutes pour une installation complète, notice illustrée à l'appui.",
   },
   {
-    question: "Quelle différence entre toile fibre de verre, aluminium et anti-pollen ?",
+    question: "La moustiquaire résiste-t-elle au vent et aux passages fréquents ?",
     answer:
-      "La fibre de verre est le choix économique et durable pour un usage standard. La toile aluminium offre une résistance renforcée contre les chocs et les griffures. La toile anti-pollen possède une maille ultra-fine qui filtre également le pollen, idéale pour les personnes allergiques.",
+      "Oui, la toile est renforcée et la bande magnétique assure une fermeture rapide même en cas de passages répétés. Pour les portes très exposées au vent, nous recommandons l'option renfort disponible dans le configurateur.",
   },
   {
     question: "La moustiquaire est-elle garantie ?",
     answer:
-      "Oui, chaque moustiquaire sur mesure est garantie 2 ans contre les défauts de fabrication (cadre, mécanisme, toile). Les retours sont acceptés sous 30 jours si le produit ne correspond pas à votre commande.",
+      "Oui, chaque moustiquaire magnétique sur mesure est garantie 2 ans contre les défauts de fabrication (toile, couture, bande magnétique). Les retours sont acceptés sous 30 jours si le produit ne correspond pas à votre commande.",
   },
   {
     question: "Puis-je commander plusieurs moustiquaires de tailles différentes ?",

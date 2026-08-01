@@ -10,7 +10,7 @@ const COLUMNS = [
     title: "Boutique",
     links: [
       { href: "/", label: "Accueil" },
-      { href: "/produit", label: "Nos moustiquaires" },
+      { href: "/produit", label: "Moustiquaire magnétique" },
       { href: "/panier", label: "Panier" },
       { href: "/a-propos", label: "À propos" },
     ],
@@ -45,7 +45,7 @@ export function Footer() {
           <div>
             <Logo dark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              Moustiquaires sur mesure fabriquées au Maroc. Protection efficace contre les
+              Moustiquaire magnétique sur mesure fabriquée au Maroc. Protection efficace contre les
               insectes, sans jamais bloquer l&apos;air ni la lumière.
             </p>
             <div className="mt-5 flex items-center gap-3">

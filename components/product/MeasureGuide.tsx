@@ -12,8 +12,8 @@ const STEPS = [
     detail: "Trois points : gauche, centre, droite. Retenez la mesure la plus petite.",
   },
   {
-    title: "Vérifiez la profondeur d'appui",
-    detail: "Au moins 15 mm nécessaires pour la fixation du cadre.",
+    title: "Vérifiez le contour",
+    detail: "La surface doit être plane et lisse pour une bonne adhérence des bandes.",
   },
   {
     title: "Reportez vos mesures",

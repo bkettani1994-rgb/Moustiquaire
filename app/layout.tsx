@@ -17,16 +17,16 @@ const SITE_URL = "https://www.airnet.ma";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Airnet — Moustiquaire sur mesure fabriquée pour vos fenêtres",
+    default: "Airnet — Moustiquaire magnétique sur mesure",
     template: "%s | Airnet",
   },
   description:
-    "Commandez votre moustiquaire sur mesure en 2 minutes : dimensions personnalisées, prix calculé instantanément, fabrication au Maroc, livraison rapide et garantie 2 ans.",
+    "Commandez votre moustiquaire magnétique sur mesure en 2 minutes : dimensions personnalisées, prix calculé instantanément, pose adhésive sans perçage, fabrication au Maroc, garantie 2 ans.",
   keywords: [
-    "moustiquaire sur mesure",
-    "moustiquaire fenêtre",
+    "moustiquaire magnétique",
+    "moustiquaire magnétique sur mesure",
     "moustiquaire porte",
-    "moustiquaire enroulable",
+    "moustiquaire fenêtre",
     "moustiquaire Maroc",
   ],
   authors: [{ name: "Airnet" }],
@@ -35,23 +35,15 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     url: SITE_URL,
     siteName: "Airnet",
-    title: "Airnet — Moustiquaire sur mesure fabriquée pour vos fenêtres",
+    title: "Airnet — Moustiquaire magnétique sur mesure",
     description:
-      "Protection efficace contre les insectes, sans jamais bloquer l'air ni la lumière. Configurez votre moustiquaire sur mesure en quelques clics.",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
-        width: 1200,
-        height: 630,
-        alt: "Moustiquaire sur mesure Airnet",
-      },
-    ],
+      "Se referme automatiquement grâce aux aimants. Protection efficace contre les insectes, sans jamais bloquer l'air. Configurez votre moustiquaire en quelques clics.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Airnet — Moustiquaire sur mesure",
+    title: "Airnet — Moustiquaire magnétique sur mesure",
     description:
-      "Configurez et commandez votre moustiquaire sur mesure en 2 minutes. Fabrication au Maroc, livraison rapide.",
+      "Configurez et commandez votre moustiquaire magnétique sur mesure en 2 minutes. Fabrication au Maroc, pose adhésive sans perçage.",
   },
   robots: {
     index: true,
@@ -84,7 +76,7 @@ export default function RootLayout({
               url: SITE_URL,
               logo: `${SITE_URL}/favicon.svg`,
               description:
-                "Fabricant de moustiquaires sur mesure au Maroc : fenêtres, portes, systèmes fixes et enroulables.",
+                "Fabricant de moustiquaires magnétiques sur mesure au Maroc, pour portes et fenêtres.",
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+212-522-00-00-00",

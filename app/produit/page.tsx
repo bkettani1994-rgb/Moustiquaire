@@ -5,17 +5,14 @@ import { Accordion } from "@/components/ui/Accordion";
 import { ImageGallery } from "@/components/product/ImageGallery";
 import { Configurator } from "@/components/product/Configurator";
 import { StickyAddToCart } from "@/components/product/StickyAddToCart";
-import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { MeasureGuide } from "@/components/product/MeasureGuide";
 import { BeforeAfter } from "@/components/product/BeforeAfter";
-import { TrackView } from "@/components/product/TrackView";
-import { RecentlyViewed } from "@/components/shared/RecentlyViewed";
 import { MAIN_PRODUCT } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Moustiquaire sur mesure — configurez et commandez",
+  title: "Moustiquaire magnétique sur mesure — configurez et commandez",
   description:
-    "Configurez votre moustiquaire sur mesure : largeur, hauteur, couleur, toile et système. Prix calculé instantanément, garantie 2 ans, livraison rapide.",
+    "Configurez votre moustiquaire magnétique sur mesure : largeur, hauteur, couleur. Prix calculé instantanément, pose adhésive sans perçage, garantie 2 ans.",
   alternates: { canonical: "/produit" },
 };
 
@@ -23,7 +20,7 @@ const ACCORDION_ITEMS = [
   {
     title: "Description",
     content:
-      "Cadre en aluminium renforcé, toile technique haute résistance et système de fixation invisible. Chaque moustiquaire est fabriquée à la commande selon vos dimensions exactes, avec un contrôle qualité en 12 points avant expédition.",
+      "Toile technique légère avec une bande d'aimants cousue sur toute la hauteur de l'ouverture. Le rideau se referme automatiquement dès que vous le traversez, empêchant les insectes d'entrer tout en laissant l'air circuler librement. Chaque moustiquaire est découpée à la commande selon vos dimensions exactes.",
   },
   {
     title: "Livraison",
@@ -33,37 +30,29 @@ const ACCORDION_ITEMS = [
   {
     title: "Installation",
     content:
-      "Kit de fixation et notice illustrée inclus. Aucun perçage complexe requis pour la majorité des installations. Comptez 10 à 15 minutes par ouverture. Un service d'installation par un professionnel est disponible sur devis.",
+      "Pose 100% adhésive avec bandes auto-agrippantes fournies : aucun perçage, aucun outil nécessaire. Comptez 10 minutes pour coller le contour sur votre porte ou fenêtre. Notice illustrée incluse dans le colis.",
   },
   {
     title: "Garantie",
     content:
-      "2 ans de garantie sur le cadre, le mécanisme et la toile. Retours acceptés sous 30 jours si le produit ne correspond pas à votre commande.",
+      "2 ans de garantie sur la toile, la couture et la bande magnétique. Retours acceptés sous 30 jours si le produit ne correspond pas à votre commande.",
   },
 ];
 
 export default function ProductPage() {
   return (
     <>
-      <TrackView
-        product={{
-          id: MAIN_PRODUCT.id,
-          name: MAIN_PRODUCT.name,
-          price: 420,
-          image: MAIN_PRODUCT.images[0],
-        }}
-      />
       <div className="container-p py-10 lg:py-14">
         <nav aria-label="Fil d'ariane" className="mb-6 text-xs text-ink-400">
           <ol className="flex items-center gap-1.5">
             <li><a href="/" className="hover:text-ink-700">Accueil</a></li>
             <li>/</li>
-            <li className="text-ink-600">Nos moustiquaires</li>
+            <li className="text-ink-600">Moustiquaire magnétique</li>
           </ol>
         </nav>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-          <ImageGallery images={MAIN_PRODUCT.images} productName={MAIN_PRODUCT.name} />
+          <ImageGallery visuals={MAIN_PRODUCT.visuals} productName={MAIN_PRODUCT.name} />
 
           <div>
             <div className="mb-1 flex items-center gap-2">
@@ -92,7 +81,7 @@ export default function ProductPage() {
             </p>
 
             <ul className="mt-5 flex flex-col gap-2">
-              {["Fabrication sur mesure au millimètre près", "Toile invisible qui laisse passer l'air", "Installation sans perçage complexe"].map(
+              {["Fermeture automatique par aimants", "Pose adhésive, sans perçage", "Toile invisible qui laisse passer l'air"].map(
                 (item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-ink-600">
                     <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-brand-500" /> {item}
@@ -115,8 +104,6 @@ export default function ProductPage() {
 
       <BeforeAfter />
       <MeasureGuide />
-      <RelatedProducts />
-      <RecentlyViewed excludeId={MAIN_PRODUCT.id} />
 
       <StickyAddToCart productName={MAIN_PRODUCT.name} rating={MAIN_PRODUCT.rating} />
     </>

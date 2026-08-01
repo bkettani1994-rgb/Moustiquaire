@@ -1,11 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
-import { IMAGES } from "@/lib/images";
+import { Avatar } from "@/components/ui/Avatar";
+import { HeroScene } from "@/components/illustrations/HeroScene";
+
+const HAPPY_CUSTOMERS = ["Sanae B.", "Youssef K.", "Imane L.", "Karim T."];
 
 export function Hero() {
   return (
@@ -23,11 +25,12 @@ export function Hero() {
             🇲🇦 Fabrication sur mesure au Maroc
           </span>
           <h1 className="text-balance text-4xl font-bold leading-[1.08] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.4rem]">
-            Moustiquaire sur mesure fabriquée spécialement pour vos fenêtres.
+            Moustiquaire magnétique sur mesure, fabriquée pour vos portes et fenêtres.
           </h1>
           <p className="mt-5 max-w-lg text-balance text-lg leading-relaxed text-ink-500">
-            Protection efficace contre les insectes tout en laissant entrer l&apos;air.
-            Dimensions, couleur et système au choix — le prix s&apos;affiche en direct.
+            Se referme automatiquement grâce aux aimants : une protection efficace contre les
+            insectes qui laisse toujours entrer l&apos;air. Dimensions et couleur au choix — le
+            prix s&apos;affiche en direct.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -41,15 +44,8 @@ export function Hero() {
 
           <div className="mt-9 flex items-center gap-4">
             <div className="flex -space-x-3">
-              {[3, 8, 15, 22].map((n) => (
-                <Image
-                  key={n}
-                  src={`https://i.pravatar.cc/64?img=${n}`}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-full border-2 border-white object-cover"
-                />
+              {HAPPY_CUSTOMERS.map((name) => (
+                <Avatar key={name} name={name} size={40} className="border-2 border-white" />
               ))}
             </div>
             <div>
@@ -68,14 +64,7 @@ export function Hero() {
           className="relative"
         >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl shadow-lift sm:aspect-[5/5.5]">
-            <Image
-              src={IMAGES.heroLifestyle}
-              alt="Salon lumineux protégé par une moustiquaire sur mesure Airnet"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+            <HeroScene />
           </div>
 
           <motion.div

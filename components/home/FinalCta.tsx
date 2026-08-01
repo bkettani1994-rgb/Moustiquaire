@@ -10,7 +10,7 @@ export function FinalCta() {
           Protégez votre maison aujourd&apos;hui
         </h2>
         <p className="mx-auto mt-4 max-w-md text-balance text-white/60">
-          Configurez votre moustiquaire sur mesure en 2 minutes et recevez-la sous quelques jours.
+          Configurez votre moustiquaire magnétique sur mesure en 2 minutes et recevez-la sous quelques jours.
         </p>
         <div className="mt-8 flex justify-center">
           <Button href="/produit" size="lg" variant="brand">
